@@ -1,42 +1,48 @@
 {
-  "name": "frontend",
+  "name": "arvore-genealogica-web",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.0.0",
-    "autoprefixer": "^10.4.20",
-    "axios": "^1.7.9",
-    "flowbite": "^3.1.2",
-    "framer-motion": "^12.4.0",
-    "jsonwebtoken": "^9.0.2",
-    "jwt-decode": "^4.0.0",
-    "postcss": "^8.5.1",
+    "@dagrejs/dagre": "^3.1.5",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@xyflow/react": "^13.1.0",
+    "axios": "^1.22.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-hook-form": "^7.54.2",
-    "react-hot-toast": "^2.5.1",
-    "react-icons": "^5.4.0",
-    "react-router-dom": "^7.1.3",
-    "tailwindcss": "^4.0.0",
-    "vercel": "^41.1.0"
+    "react-hook-form": "^7.94.0",
+    "react-hot-toast": "^2.6.1",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@vitejs/plugin-react-swc": "^3.5.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.17.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "vite": "^6.0.5"
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "description": "Interface da Árvore Genealógica: monte e explore a árvore da sua família",
+  "author": "Marcos Adriano Araújo Santos",
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,2 +1,95 @@
-/* src/index.css ou src/tailwind.css */
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "@xyflow/react/dist/base.css";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Figtree Variable", sans-serif;
+
+  --color-mata: #12372a;
+  --color-musgo: #3f6b52;
+  --color-folha: #cbe5b4;
+  --color-ar: #eaf1ee;
+  --color-casca: #7a5c43;
+  --color-ipe: #f5b921;
+  --color-jenipapo: #2b4c7e;
+  --color-urucum: #b3341f;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ar font-sans text-mata antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight text-balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-jenipapo);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(18 55 42 / 0.55);
+  }
+}
+
+@layer components {
+  .button-primary,
+  .button-accent,
+  .button-quiet,
+  .button-danger {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold transition-colors disabled:opacity-60;
+  }
+  .button-primary {
+    @apply bg-mata text-white hover:bg-musgo;
+  }
+  .button-accent {
+    @apply bg-ipe text-mata hover:bg-[#ffcb47];
+  }
+  .button-quiet {
+    @apply border border-mata/25 bg-white hover:border-mata/60;
+  }
+  .button-danger {
+    @apply bg-urucum text-white hover:bg-[#92290f];
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-mata/35 bg-white px-3 py-2 text-base placeholder:text-mata/50;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-urucum;
+  }
+
+  /* Cada pessoa é uma folha: dois cantos pontudos, dois arredondados. */
+  .leaf {
+    border-radius: 5px 26px 5px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Botões de zoom do React Flow com área de toque confortável. */
+.react-flow__controls-button {
+  width: 36px;
+  height: 36px;
+}
+.react-flow__controls-button:hover {
+  background: var(--color-ar);
+}
