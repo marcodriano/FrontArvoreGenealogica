@@ -1,20 +1,37 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Home from './pages/Home';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import WakingUp from './components/WakingUp';
+import { useAuth } from './context/auth';
+import AuthProvider from './context/AuthProvider';
 import Login from './pages/Login';
-import ProtectedRoute from './components/PrivateRoute';
-import './index.css'
 
-function App() {
+// A tela da árvore traz o React Flow; quem ainda vai entrar não precisa esperar por ele.
+const Home = lazy(() => import('./pages/Home'));
+
+function AppRoutes() {
+  const { user, status, error, retry, logout } = useAuth();
+
+  if (status !== 'ready') {
+    return <WakingUp error={status === 'failed' ? error : ''} onRetry={retry} onLeave={logout} />;
+  }
   return (
-    <Router>
+    <Suspense fallback={<WakingUp />}>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="*" element={<Navigate to="/login" />} /> {/* Redireciona para o login se a rota não existir */}
-        <Route path="/home" element={<ProtectedRoute> <Home/> </ProtectedRoute>} />
+        <Route path="/login" element={user ? <Navigate to="/home" replace /> : <Login />} />
+        {/* A chave recria a tela ao trocar de conta, sem restos da árvore anterior. */}
+        <Route path="/home" element={user ? <Home key={user.id} /> : <Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to={user ? '/home' : '/login'} replace />} />
       </Routes>
-    </Router>
+    </Suspense>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
